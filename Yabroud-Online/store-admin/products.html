@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المنتجات - يبرود أونلاين</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="store-admin-container">
+        <!-- الشريط الجانبي (نفس الشريط من index.html) -->
+        <aside class="store-sidebar">
+            <!-- نفس محتوى الشريط من صفحة index.html -->
+        </aside>
+        
+        <!-- المحتوى الرئيسي -->
+        <main class="store-main">
+            <header class="store-header">
+                <div class="store-welcome">
+                    <h1>إدارة المنتجات</h1>
+                    <p>إدارة منتجات متجرك وإضافة منتجات جديدة</p>
+                </div>
+                
+                <div class="store-actions">
+                    <button class="btn" onclick="addNewProduct()">
+                        <i class="fas fa-plus"></i>
+                        <span>إضافة منتج جديد</span>
+                    </button>
+                    
+                    <div class="search-box">
+                        <input type="text" id="searchProducts" placeholder="ابحث عن منتج...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- مرشحات المنتجات -->
+            <div class="filters-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="available">متوفر</button>
+                    <button class="filter-btn" data-filter="outofstock">نفذ من المخزون</button>
+                    <button class="filter-btn" data-filter="lowstock">كمية قليلة</button>
+                    <button class="filter-btn" data-filter="featured">مميز</button>
+                </div>
+                
+                <div class="sort-options">
+                    <select id="sortProducts">
+                        <option value="newest">الأحدث أولاً</option>
+                        <option value="oldest">الأقدم أولاً</option>
+                        <option value="price-low">السعر: منخفض إلى مرتفع</option>
+                        <option value="price-high">السعر: مرتفع إلى منخفض</option>
+                        <option value="sales">الأكثر مبيعاً</option>
+                        <option value="name">الاسم: أ-ي</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- شبكة المنتجات -->
+            <div class="products-management">
+                <div class="products-summary">
+                    <div class="summary-item">
+                        <i class="fas fa-box"></i>
+                        <div>
+                            <h3 id="totalProductsCount">0</h3>
+                            <p>إجمالي المنتجات</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3 id="availableProducts">0</h3>
+                            <p>متوفر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <h3 id="lowStockProducts">0</h3>
+                            <p>كمية قليلة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <h3 id="outOfStockProducts">0</h3>
+                            <p>نفذ من المخزون</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>التصنيف</th>
+                                <th>السعر</th>
+                                <th>المخزون</th>
+                                <th>الحالة</th>
+                                <th>المبيعات</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- سيتم تعبئته عبر JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="page-btn" id="prevPage">السابق</button>
+                    <div class="page-numbers" id="pageNumbers"></div>
+                    <button class="page-btn" id="nextPage">التالي</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- نفس نموذج إضافة منتج من index.html -->
+    <div class="modal" id="addProductModal">
+        <!-- نفس محتوى النموذج من index.html -->
+    </div>
+    
+    <!-- نموذج تعديل المنتج -->
+    <div class="modal" id="editProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل المنتج</h2>
+                <button class="close-modal" onclick="closeEditProductModal()">&times;</button>
+            </div>
+            
+            <form id="editProductForm" class="modal-form">
+                <input type="hidden" id="editProductId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المنتج</label>
+                        <input type="text" id="editProductName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>السعر (ل.س)</label>
+                        <input type="number" id="editProductPrice" required min="0">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التصنيف</label>
+                        <select id="editProductCategory" required>
+                            <option value="">اختر التصنيف</option>
+                            <!-- سيتم تعبئته عبر JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الكمية المتاحة</label>
+                        <input type="number" id="editProductStock" required min="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>وصف المنتج</label>
+                    <textarea id="editProductDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="editProductAvailable">
+                        <span>المنتج متوفر</span>
+                    </label>
+                    
+                    <label class="checkbox">
+                        <input type="checkbox" id="editProductFeatured">
+                        <span>منتج مميز</span>
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn">حفظ التعديلات</button>
+                    <button type="button" class="btn-outline" onclick="closeEditProductModal()">
+                        إلغاء
+                    </button>
+                    <button type="button" class="btn-danger" id="deleteProductBtn">
+                        حذف المنتج
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+    <script src="../auth/auth.js"></script>
+    <script src="../api/database.js"></script>
+</body>
+</html>

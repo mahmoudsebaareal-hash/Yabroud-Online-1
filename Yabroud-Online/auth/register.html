@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - يبرود أونلاين</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <!-- شريط التنقل البسيط -->
+    <nav class="auth-nav">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-store"></i> يبرود أونلاين
+            </a>
+            <a href="login.html" class="login-link">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </a>
+        </div>
+    </nav>
+
+    <!-- صفحة التسجيل -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-user-plus"></i> إنشاء حساب جديد</h1>
+                <p>انضم إلى منصة يبرود أونلاين وابدأ التسوق من محلات يبرود</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <!-- الاسم الكامل -->
+                <div class="form-group">
+                    <label for="fullName">
+                        <i class="fas fa-user"></i> الاسم الكامل
+                    </label>
+                    <input type="text" id="fullName" name="fullName" 
+                           placeholder="أدخل اسمك الكامل" required>
+                    <div class="error-message" id="fullNameError"></div>
+                </div>
+
+                <!-- تعديل قسم رقم الهاتف -->
+            <div class="form-group">
+                <label for="phone">
+                    <i class="fas fa-phone"></i> رقم الهاتف السوري
+                </label>
+                
+                <div class="phone-input-container">
+                    <div class="country-code-display">
+                        <span class="country-flag">🇸🇾</span>
+                        <span class="country-number">+963</span>
+                    </div>
+                    
+                    <input type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="9XX XXX XXX"
+                        pattern="[0-9]{9,10}"
+                        maxlength="10"
+                        inputmode="numeric"
+                        oninput="formatPhoneNumber(this)"
+                        required>
+                </div>
+                
+                <div class="phone-examples">
+                    <small>امثلة: 944111222 | 0933111222 | +963944111222</small>
+                </div>
+                
+                <div class="error-message" id="phoneError"></div>
+            </div>
+
+            <!-- إضافة دعم الإدخال السهل -->
+            <div class="input-help">
+                <p>يمكنك إدخال الرقم بأي من هذه الطرق:</p>
+                <ul class="format-list">
+                    <li>9XXXXXXXX (9 أرقام)</li>
+                    <li>09XXXXXXXX (10 أرقام)</li>
+                </ul>
+            </div>
+
+                <!-- البريد الإلكتروني (اختياري) -->
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> البريد الإلكتروني (اختياري)
+                    </label>
+                    <input type="email" id="email" name="email" 
+                           placeholder="example@domain.com">
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <!-- كلمة المرور -->
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> كلمة المرور
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" 
+                               placeholder="كلمة المرور (6 أحرف على الأقل)" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <!-- تأكيد كلمة المرور -->
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-lock"></i> تأكيد كلمة المرور
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="confirmPassword" name="confirmPassword" 
+                               placeholder="أعد إدخال كلمة المرور" required>
+                        <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+
+                <!-- العنوان -->
+                <div class="form-group">
+                    <label for="address">
+                        <i class="fas fa-map-marker-alt"></i> العنوان
+                    </label>
+                    <input type="text" id="address" name="address" 
+                           placeholder="أدخل عنوانك في يبرود" required>
+                    <div class="error-message" id="addressError"></div>
+                </div>
+
+                <!-- الحي -->
+                <div class="form-group">
+                    <label for="neighborhood">
+                        <i class="fas fa-home"></i> الحي
+                    </label>
+                    <select id="neighborhood" name="neighborhood" required>
+                        <option value="">اختر حيك</option>
+                        <option value="الروضة">حي الروضة</option>
+                        <option value="المصيف">حي المصيف</option>
+                        <option value="الخالدية">حي الخالدية</option>
+                        <option value="النهضة">حي النهضة</option>
+                        <option value="السلام">حي السلام</option>
+                        <option value="الشهداء">حي الشهداء</option>
+                        <option value="الزهراء">حي الزهراء</option>
+                        <option value="الجامعة">حي الجامعة</option>
+                        <option value="القدس">حي القدس</option>
+                        <option value="الأندلس">حي الأندلس</option>
+                    </select>
+                    <div class="error-message" id="neighborhoodError"></div>
+                </div>
+
+                <!-- نقاط الإحالة -->
+                <div class="form-group">
+                    <label for="referralCode">
+                        <i class="fas fa-gift"></i> كود الإحالة (اختياري)
+                    </label>
+                    <input type="text" id="referralCode" name="referralCode" 
+                           placeholder="أدخل كود الإحالة إذا كان لديك">
+                    <small>تحصل على 1000 نقطة هدية إذا كان الكود صحيحاً</small>
+                </div>
+
+                <!-- نوع الحساب -->
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> نوع الحساب</label>
+                    <div class="account-type">
+                        <label class="radio-label">
+                            <input type="radio" name="accountType" value="customer" checked>
+                            <span class="radio-text">
+                                <i class="fas fa-shopping-cart"></i>
+                                <strong>عميل</strong>
+                                <small>لتلقي الطلبات والتسوق</small>
+                            </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accountType" value="store_owner">
+                            <span class="radio-text">
+                                <i class="fas fa-store"></i>
+                                <strong>صاحب محل</strong>
+                                <small>لإضافة منتجاتك وبيعها</small>
+                            </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accountType" value="driver">
+                            <span class="radio-text">
+                                <i class="fas fa-motorcycle"></i>
+                                <strong>سائق توصيل</strong>
+                                <small>لتسليم الطلبات وكسب المال</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- الشروط والأحكام -->
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span class="checkmark"></span>
+                        أوافق على <a href="../terms.html" target="_blank">شروط الاستخدام</a> 
+                        و <a href="../privacy.html" target="_blank">سياسة الخصوصية</a>
+                    </label>
+                    <div class="error-message" id="termsError"></div>
+                </div>
+
+                <!-- الاشتراك في النشرة البريدية -->
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="newsletter" name="newsletter" checked>
+                        <span class="checkmark"></span>
+                        أرغب في تلقي العروض والتحديثات عبر الواتساب
+                    </label>
+                </div>
+
+                <!-- زر التسجيل -->
+                <button type="submit" class="btn btn-primary btn-block" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> إنشاء الحساب
+                </button>
+
+                <!-- رابط تسجيل الدخول -->
+                <div class="auth-footer">
+                    <p>لديك حساب بالفعل؟ <a href="login.html">سجل الدخول هنا</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- فوائد التسجيل -->
+        <div class="auth-benefits">
+            <h3>مزايا التسجيل في يبرود أونلاين:</h3>
+            <ul class="benefits-list">
+                <li><i class="fas fa-check-circle"></i> متابعة طلباتك بسهولة</li>
+                <li><i class="fas fa-check-circle"></i> حفظ عناوينك المفضلة</li>
+                <li><i class="fas fa-check-circle"></i> خصومات حصرية للأعضاء</li>
+                <li><i class="fas fa-check-circle"></i> برنامج نقاط ومكافآت</li>
+                <li><i class="fas fa-check-circle"></i> توصيل أسرع للمشتركين</li>
+                <li><i class="fas fa-check-circle"></i> إشعارات بالعروض الجديدة</li>
+                <li><i class="fas fa-check-circle"></i> دعم فني مخصص</li>
+            </ul>
+
+            <!-- إحصائيات -->
+            <div class="auth-stats">
+                <div class="stat-item">
+                    <h4>1,200+</h4>
+                    <p>عميل مسجل</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50+</h4>
+                    <p>محل محلي</p>
+                </div>
+                <div class="stat-item">
+                    <h4>5,000+</h4>
+                    <p>طلب ناجح</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود التأكيد -->
+    <div class="verification-modal" id="verificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-mobile-alt"></i> تأكيد رقم الهاتف</h3>
+                <p>أرسلنا رمز التحقق إلى <span id="phoneNumber"></span></p>
+            </div>
+            
+            <div class="verification-code">
+                <input type="text" maxlength="1" class="code-input" data-index="1">
+                <input type="text" maxlength="1" class="code-input" data-index="2">
+                <input type="text" maxlength="1" class="code-input" data-index="3">
+                <input type="text" maxlength="1" class="code-input" data-index="4">
+                <input type="text" maxlength="1" class="code-input" data-index="5">
+                <input type="text" maxlength="1" class="code-input" data-index="6">
+            </div>
+            
+            <div class="verification-timer">
+                <p>يمكنك إعادة إرسال الرمز بعد <span id="countdown">60</span> ثانية</p>
+                <button type="button" class="btn-link" id="resendCode" disabled>
+                    إعادة إرسال الرمز
+                </button>
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="verifyBtn">
+                    <i class="fas fa-check"></i> تأكيد
+                </button>
+                <button type="button" class="btn btn-outline" id="editPhone">
+                    <i class="fas fa-edit"></i> تعديل الرقم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

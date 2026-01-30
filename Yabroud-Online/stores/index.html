@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحلات - يبرود أونلاين</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-store"></i> يبرود أونلاين</h1>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="#" class="active"><i class="fas fa-store-alt"></i> المحلات</a>
+                <a href="../orders/"><i class="fas fa-shopping-bag"></i> طلباتي</a>
+                <a href="../checkout/"><i class="fas fa-shopping-cart"></i> سلة التسوق <span class="cart-count">0</span></a>
+                <a href="../admin/" class="btn-outline"><i class="fas fa-user"></i> حسابي</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- صفحة المحل -->
+    <section class="store-detail">
+        <div class="container">
+            <div class="store-info-card">
+                <div class="store-cover">
+                    <img src="../assets/images/store-cover.jpg" alt="بقالة أبو أحمد">
+                    <div class="store-overlay">
+                        <div class="store-header">
+                            <div class="store-logo">
+                                <img src="../assets/images/store1.jpg" alt="بقالة أبو أحمد">
+                            </div>
+                            <div class="store-meta">
+                                <h1>بقالة أبو أحمد</h1>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.8 (128 تقييم)</span>
+                                </div>
+                                <div class="store-tags">
+                                    <span class="tag"><i class="fas fa-clock"></i> مفتوح الآن</span>
+                                    <span class="tag"><i class="fas fa-shipping-fast"></i> توصيل خلال 30 دقيقة</span>
+                                    <span class="tag"><i class="fas fa-money-bill-wave"></i> طلب أدنى 25 ريال</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تفاصيل المحل -->
+                <div class="store-details">
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>رقم الهاتف</h4>
+                                <p>0550-123-456</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>العنوان</h4>
+                                <p>شارع الملك فهد، حي الروضة، يبرود</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>أوقات العمل</h4>
+                                <p>7:00 صباحاً - 12:00 منتصف الليل</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <h4>رسوم التوصيل</h4>
+                                <p>5 ريال داخل يبرود</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المنتجات -->
+            <div class="products-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-boxes"></i> المنتجات</h2>
+                    <div class="categories-filter">
+                        <button class="category-btn active">جميع المنتجات</button>
+                        <button class="category-btn">خضروات وفواكه</button>
+                        <button class="category-btn">معلبات</button>
+                        <button class="category-btn">مشروبات</button>
+                        <button class="category-btn">مكسرات وحلويات</button>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- سيتم ملؤها بالمنتجات -->
+                </div>
+            </div>
+
+            <!-- قسم التقييمات -->
+            <div class="reviews-section">
+                <h2><i class="fas fa-comment-alt"></i> تقييمات العملاء</h2>
+                <div class="reviews-container">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer">
+                                <img src="../assets/images/user1.jpg" alt="محمد">
+                                <div>
+                                    <h4>محمد السالم</h4>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="review-date">منذ 3 أيام</span>
+                        </div>
+                        <p class="review-text">توصيل سريع وجودة المنتجات ممتازة. شكراً لكم</p>
+                    </div>
+                    <!-- المزيد من التقييمات -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج إضافة تقييم -->
+    <div class="add-review-modal" id="reviewModal">
+        <div class="modal-content">
+            <h2>أضف تقييمك</h2>
+            <div class="rating-input">
+                <span>تقييمك:</span>
+                <div class="stars-input">
+                    <i class="far fa-star" data-rating="1"></i>
+                    <i class="far fa-star" data-rating="2"></i>
+                    <i class="far fa-star" data-rating="3"></i>
+                    <i class="far fa-star" data-rating="4"></i>
+                    <i class="far fa-star" data-rating="5"></i>
+                </div>
+            </div>
+            <textarea placeholder="اكتب تجربتك مع هذا المحل..." rows="4"></textarea>
+            <div class="modal-actions">
+                <button class="btn">إرسال التقييم</button>
+                <button class="btn-outline" onclick="closeReviewModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../script.js"></script>
+</body>
+</html>

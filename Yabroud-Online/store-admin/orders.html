@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الطلبات - لوحة تحكم المحل</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="store-admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="store-admin-page">
+    <!-- شريط تحكم المحل -->
+    <div class="store-admin-header">
+        <div class="container">
+            <div class="store-info">
+                <div class="store-logo">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div>
+                    <h2>بقالة أبو أحمد</h2>
+                    <p class="store-status"><span class="status-dot online"></span> متصل</p>
+                </div>
+            </div>
+            <div class="store-actions">
+                <button class="btn" onclick="window.location.href='add-product.html'">
+                    <i class="fas fa-plus"></i> إضافة منتج
+                </button>
+                <button class="btn btn-outline" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="store-admin-container">
+        <!-- الشريط الجانبي -->
+        <aside class="store-sidebar">
+            <nav class="store-nav">
+                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a>
+                <a href="products.html"><i class="fas fa-box"></i> المنتجات</a>
+                <a href="orders.html" class="active"><i class="fas fa-shopping-bag"></i> الطلبات</a>
+                <a href="reports.html"><i class="fas fa-chart-line"></i> التقارير</a>
+                <a href="reviews.html"><i class="fas fa-comments"></i> التقييمات</a>
+                <a href="settings.html"><i class="fas fa-cog"></i> الإعدادات</a>
+            </nav>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="store-main-content">
+            <div class="page-header">
+                <h1><i class="fas fa-shopping-bag"></i> إدارة الطلبات</h1>
+                <div class="header-actions">
+                    <div class="filter-dropdown">
+                        <select id="orderFilter" onchange="filterOrders()">
+                            <option value="all">جميع الطلبات</option>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="confirmed">مؤكدة</option>
+                            <option value="preparing">قيد التحضير</option>
+                            <option value="ready">جاهزة للتسليم</option>
+                            <option value="delivered">تم التسليم</option>
+                            <option value="cancelled">ملغية</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="printOrders()">
+                        <i class="fas fa-print"></i> طباعة
+                    </button>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingCount">0</h3>
+                        <p>طلبات منتظرة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon today">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayCount">0</h3>
+                        <p>طلبات اليوم</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayRevenue">0</h3>
+                        <p>أرباح اليوم</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon avg">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="avgOrder">0</h3>
+                        <p>متوسط الطلب</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول الطلبات -->
+            <div class="orders-table-container">
+                <div class="table-header">
+                    <h3>قائمة الطلبات</h3>
+                    <div class="search-box">
+                        <input type="text" placeholder="بحث برقم الطلب أو العميل..." 
+                               id="orderSearch" onkeyup="searchOrders()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAll"></th>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- الترقيم -->
+                <div class="pagination">
+                    <button class="page-btn" onclick="changePage(-1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <span class="page-info" id="pageInfo">الصفحة 1 من 1</span>
+                    <button class="page-btn" onclick="changePage(1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تفاصيل الطلب -->
+            <div class="order-details-modal" id="orderDetailsModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>تفاصيل الطلب <span id="orderNumber"></span></h3>
+                        <button class="close-modal" onclick="closeOrderDetails()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="order-info-grid">
+                            <div class="info-section">
+                                <h4>معلومات العميل</h4>
+                                <p><strong>الاسم:</strong> <span id="customerName"></span></p>
+                                <p><strong>الهاتف:</strong> <span id="customerPhone"></span></p>
+                                <p><strong>العنوان:</strong> <span id="customerAddress"></span></p>
+                                <p><strong>الحي:</strong> <span id="customerNeighborhood"></span></p>
+                            </div>
+                            <div class="info-section">
+                                <h4>معلومات الطلب</h4>
+                                <p><strong>تاريخ الطلب:</strong> <span id="orderDate"></span></p>
+                                <p><strong>وقت التوصيل:</strong> <span id="deliveryTime"></span></p>
+                                <p><strong>طريقة الدفع:</strong> <span id="paymentMethod"></span></p>
+                                <p><strong>ملاحظات:</strong> <span id="orderNotes"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="order-items-section">
+                            <h4>المنتجات المطلوبة</h4>
+                            <table class="items-table">
+                                <thead>
+                                    <tr>
+                                        <th>المنتج</th>
+                                        <th>الكمية</th>
+                                        <th>السعر</th>
+                                        <th>المجموع</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderItemsBody">
+                                    <!-- سيتم ملؤها -->
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3">المجموع الفرعي</td>
+                                        <td id="subtotal">0 ل.س</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3">رسوم التوصيل</td>
+                                        <td id="deliveryFee">0 ل.س</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td colspan="3">الإجمالي</td>
+                                        <td id="orderTotal">0 ل.س</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <div class="order-timeline">
+                            <h4>مسار الطلب</h4>
+                            <div class="timeline" id="orderTimeline">
+                                <!-- سيتم ملؤها -->
+                            </div>
+                        </div>
+
+                        <div class="order-actions">
+                            <h4>تغيير حالة الطلب</h4>
+                            <div class="action-buttons">
+                                <button class="btn btn-success" onclick="updateOrderStatus('confirmed')">
+                                    <i class="fas fa-check"></i> تأكيد الطلب
+                                </button>
+                                <button class="btn btn-warning" onclick="updateOrderStatus('preparing')">
+                                    <i class="fas fa-utensils"></i> بدء التحضير
+                                </button>
+                                <button class="btn btn-info" onclick="updateOrderStatus('ready')">
+                                    <i class="fas fa-check-circle"></i> جاهز للتسليم
+                                </button>
+                                <button class="btn btn-danger" onclick="updateOrderStatus('cancelled')">
+                                    <i class="fas fa-times"></i> إلغاء الطلب
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="order.js"></script>
+    <script src="../script.js"></script>
+</body>
+</html>

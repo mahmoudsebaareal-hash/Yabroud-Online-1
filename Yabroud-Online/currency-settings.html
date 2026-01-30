@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات العملة - يبرود أونلاين</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="settings-card">
+            <h1><i class="fas fa-coins"></i> إعدادات العملة</h1>
+            
+            <div class="currency-options">
+                <h3>اختر العملة المفضلة للعرض:</h3>
+                
+                <div class="option-group">
+                    <label class="option-label">
+                        <input type="radio" name="currency" value="SYP_OLD" checked>
+                        <div class="option-content">
+                            <h4>الليرة السورية (قديمة)</h4>
+                            <p>عرض الأسعار بالليرة السورية التقليدية</p>
+                            <span class="example">مثال: 25,000 ل.س</span>
+                        </div>
+                    </label>
+                    
+                    <label class="option-label">
+                        <input type="radio" name="currency" value="SYP_NEW">
+                        <div class="option-content">
+                            <h4>الليرة السورية (جديدة)</h4>
+                            <p>عرض الأسعار بالعملة الجديدة</p>
+                            <span class="example">مثال: 25.000 ل.س جديدة</span>
+                        </div>
+                    </label>
+                    
+                    <label class="option-label">
+                        <input type="radio" name="currency" value="USD">
+                        <div class="option-content">
+                            <h4>الدولار الأمريكي</h4>
+                            <p>عرض الأسعار بالدولار حسب سعر الصرف</p>
+                            <span class="example">مثال: 2.00 $</span>
+                        </div>
+                    </label>
+                    
+                    <label class="option-label">
+                        <input type="radio" name="currency" value="dual">
+                        <div class="option-content">
+                            <h4>العرض المزدوج</h4>
+                            <p>عرض السعر بالعملتين معاً</p>
+                            <span class="example">مثال: 25,000 ل.س (25.00 جديدة)</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="exchange-rates">
+                <h3>أسعار الصرف الحالية:</h3>
+                <div class="rates-table">
+                    <div class="rate-item">
+                        <span>الدولار الأمريكي</span>
+                        <span>12,500 ل.س</span>
+                    </div>
+                    <div class="rate-item">
+                        <span>الليرة الجديدة</span>
+                        <span>1,000 ل.س قديمة</span>
+                    </div>
+                    <div class="rate-item">
+                        <span>اليورو</span>
+                        <span>13,800 ل.س</span>
+                    </div>
+                </div>
+                <p class="rate-note">يتم تحديث أسعار الصرف يومياً حسب السوق</p>
+            </div>
+            
+            <div class="settings-actions">
+                <button class="btn" onclick="saveCurrencySettings()">
+                    <i class="fas fa-save"></i> حفظ الإعدادات
+                </button>
+                <button class="btn-outline" onclick="window.history.back()">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحميل الإعدادات الحالية
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedCurrency = localStorage.getItem('preferredCurrency') || 'SYP_OLD';
+            document.querySelector(`input[value="${savedCurrency}"]`).checked = true;
+        });
+        
+        function saveCurrencySettings() {
+            const selectedCurrency = document.querySelector('input[name="currency"]:checked').value;
+            localStorage.setItem('preferredCurrency', selectedCurrency);
+            
+            // إظهار رسالة نجاح
+            alert('تم حفظ إعدادات العملة بنجاح!');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

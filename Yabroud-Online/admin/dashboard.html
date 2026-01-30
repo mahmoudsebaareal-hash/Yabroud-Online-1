@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الإدارة - يبرود أونلاين</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <div class="admin-container">
+        <!-- الشريط الجانبي -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-store"></i>
+                    <h2>يبرود أونلاين</h2>
+                </div>
+                <p class="admin-role">مدير النظام</p>
+            </div>
+            
+            <nav class="admin-nav">
+                <a href="dashboard.html" class="active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="stores.html">
+                    <i class="fas fa-store-alt"></i>
+                    <span>المحلات</span>
+                    <span class="badge">50</span>
+                </a>
+                <a href="orders.html">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>الطلبات</span>
+                    <span class="badge">24</span>
+                </a>
+                <a href="users.html">
+                    <i class="fas fa-users"></i>
+                    <span>المستخدمين</span>
+                    <span class="badge">1,200+</span>
+                </a>
+                <a href="drivers.html">
+                    <i class="fas fa-motorcycle"></i>
+                    <span>السائقين</span>
+                    <span class="badge">15</span>
+                </a>
+                <a href="reports.html">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>التقارير</span>
+                </a>
+                <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+                <a href="support.html">
+                    <i class="fas fa-headset"></i>
+                    <span>الدعم</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h4>أحمد المدير</h4>
+                        <p>admin@yabroud-online.com</p>
+                    </div>
+                </div>
+                <button class="btn btn-block btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="admin-main">
+            <!-- شريط العنوان -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1>مرحباً، أحمد!</h1>
+                    <p>آخر تحديث: <span id="currentDateTime"></span></p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn" onclick="window.location.href='add-store.html'">
+                            <i class="fas fa-plus"></i> إضافة محل
+                        </button>
+                        <div class="notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">3</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- بطاقات الإحصائيات -->
+            <section class="stats-section">
+                <h2><i class="fas fa-chart-line"></i> نظرة عامة</h2>
+                <div class="stats-grid">
+                    <div class="stat-card total-revenue">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">0</h3>
+                            <p>إجمالي الإيرادات</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 12% عن الشهر الماضي
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card total-orders">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>إجمالي الطلبات</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 8% عن الشهر الماضي
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card active-stores">
+                        <div class="stat-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeStores">0</h3>
+                            <p>محلات نشطة</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 5 محلات جديدة
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card active-users">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeUsers">0</h3>
+                            <p>عملاء نشطين</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 15% نمو
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الرسوم البيانية والإحصائيات -->
+            <section class="charts-section">
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-bar"></i> الطلبات خلال 7 أيام</h3>
+                            <select id="chartPeriod">
+                                <option value="7">7 أيام</option>
+                                <option value="30">30 يوم</option>
+                                <option value="90">3 أشهر</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="ordersChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-pie"></i> توزيع الطلبات حسب الحي</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="neighborhoodsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-line"></i> الإيرادات الشهرية</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-shopping-cart"></i> أكثر المحلات طلباً</h3>
+                        </div>
+                        <div class="top-stores" id="topStores">
+                            <!-- سيتم ملؤها -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الطلبات الأخيرة -->
+            <section class="recent-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clock"></i> الطلبات الأخيرة</h2>
+                    <a href="orders.html" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>المحل</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrders">
+                            <!-- سيتم ملؤها -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- المحلات الجديدة -->
+            <section class="new-stores-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-store"></i> المحلات المضافة حديثاً</h2>
+                    <a href="stores.html" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                
+                <div class="stores-grid" id="newStores">
+                    <!-- سيتم ملؤها -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- نموذج الإشعارات -->
+    <div class="notifications-modal" id="notificationsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+                <button class="btn-mark-all" onclick="markAllAsRead()">تعيين الكل كمقروء</button>
+            </div>
+            <div class="notifications-list" id="notificationsList">
+                <!-- سيتم ملؤها -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

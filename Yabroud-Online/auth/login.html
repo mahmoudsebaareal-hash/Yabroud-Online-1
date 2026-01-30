@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - يبرود أونلاين</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <nav class="auth-nav">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-store"></i> يبرود أونلاين
+            </a>
+            <a href="register.html" class="login-link">
+                <i class="fas fa-user-plus"></i> إنشاء حساب
+            </a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h1>
+                <p>سجل الدخول لتتمكن من الطلب من محلات يبرود</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginPhone">
+                        <i class="fas fa-phone"></i> رقم الهاتف
+                    </label>
+                    <div class="phone-input">
+                        <span class="country-code">+963</span>
+                        <input type="tel" id="loginPhone" 
+                               placeholder="9XXXXXXXX" maxlength="9" required>
+                    </div>
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <i class="fas fa-lock"></i> كلمة المرور
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="loginPassword" 
+                               placeholder="كلمة المرور" required>
+                        <button type="button" class="toggle-password" id="toggleLoginPassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        تذكرني
+                    </label>
+                    <a href="forgot-password.html" class="forgot-link">
+                        نسيت كلمة المرور؟
+                    </a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+
+                <div class="divider">
+                    <span>أو</span>
+                </div>
+
+                <button type="button" class="btn btn-outline btn-block" onclick="loginAsGuest()">
+                    <i class="fas fa-user"></i> الدخول كزائر
+                </button>
+
+                <div class="auth-footer">
+                    <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-benefits">
+            <h3>تسجيل الدخول يمكنك من:</h3>
+            <ul class="benefits-list">
+                <li><i class="fas fa-history"></i> عرض سجل طلباتك</li>
+                <li><i class="fas fa-heart"></i> حفظ المحلات المفضلة</li>
+                <li><i class="fas fa-map-marker-alt"></i> حفظ عناوين متعددة</li>
+                <li><i class="fas fa-gift"></i> استبدال النقاط بخصومات</li>
+                <li><i class="fas fa-bell"></i> تلقي إشعارات بالعروض</li>
+                <li><i class="fas fa-star"></i> تقييم المحلات والمنتجات</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // إضافة دوال تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleLogin();
+        });
+
+        function handleLogin() {
+            const phone = '09' + document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // البحث عن المستخدم
+            const users = JSON.parse(localStorage.getItem('yabroud_users')) || [];
+            const user = users.find(u => u.phone === phone && u.password === btoa(password + 'yabroud_salt'));
+            
+            if (user) {
+                // حفظ جلسة المستخدم
+                localStorage.setItem('current_user', JSON.stringify(user));
+                localStorage.setItem('is_logged_in', 'true');
+                
+                // توجيه للرئيسية
+                window.location.href = '../index.html';
+            } else {
+                alert('رقم الهاتف أو كلمة المرور غير صحيحة');
+            }
+        }
+
+        function loginAsGuest() {
+            localStorage.setItem('guest_mode', 'true');
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

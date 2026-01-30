@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الطلبات - إدارة يبرود أونلاين</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-store"></i>
+                    <h2>يبرود أونلاين</h2>
+                </div>
+                <p class="admin-role">مدير النظام</p>
+            </div>
+            
+            <nav class="admin-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="stores.html">
+                    <i class="fas fa-store-alt"></i>
+                    <span>المحلات</span>
+                </a>
+                <a href="orders.html" class="active">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>الطلبات</span>
+                    <span class="badge">24</span>
+                </a>
+                <a href="users.html">
+                    <i class="fas fa-users"></i>
+                    <span>المستخدمين</span>
+                </a>
+                <a href="drivers.html">
+                    <i class="fas fa-motorcycle"></i>
+                    <span>السائقين</span>
+                </a>
+                <a href="reports.html">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>التقارير</span>
+                </a>
+                <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h4>أحمد المدير</h4>
+                        <p>admin@yabroud-online.com</p>
+                    </div>
+                </div>
+                <button class="btn btn-block btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1><i class="fas fa-shopping-bag"></i> إدارة الطلبات</h1>
+                    <p>إدارة جميع الطلبات في المنصة</p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <div class="date-filter">
+                            <input type="date" id="startDate">
+                            <span>إلى</span>
+                            <input type="date" id="endDate">
+                            <button class="btn" onclick="applyDateFilter()">تطبيق</button>
+                        </div>
+                        <button class="btn btn-export" onclick="exportOrders()">
+                            <i class="fas fa-file-export"></i> تصدير
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- أدوات التحكم -->
+            <div class="control-panel">
+                <div class="control-filters">
+                    <div class="filter-group">
+                        <label>فلترة حسب الحالة:</label>
+                        <select id="statusFilter" onchange="filterOrders()">
+                            <option value="all">جميع الحالات</option>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="confirmed">مؤكدة</option>
+                            <option value="preparing">قيد التحضير</option>
+                            <option value="ready">جاهزة للتسليم</option>
+                            <option value="on_delivery">قيد التوصيل</option>
+                            <option value="delivered">تم التسليم</option>
+                            <option value="cancelled">ملغية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>فلترة حسب الحي:</label>
+                        <select id="neighborhoodFilter" onchange="filterOrders()">
+                            <option value="all">جميع الأحياء</option>
+                            <option value="القامعية">حي القامعية</option>
+                            <option value="الصالحية">حي الصالحية</option>
+                            <option value="القاعة">حي القاعة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>فلترة حسب المحل:</label>
+                        <select id="storeFilter" onchange="filterOrders()">
+                            <option value="all">جميع المحلات</option>
+                            <!-- سيتم ملؤها -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="control-search">
+                    <div class="search-box">
+                        <input type="text" placeholder="ابحث برقم الطلب أو العميل..." 
+                               id="orderSearch" onkeyup="searchOrders()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="btn btn-primary" onclick="clearFilters()">
+                        <i class="fas fa-redo"></i> مسح الفلاتر
+                    </button>
+                </div>
+            </div>
+
+            <!-- إحصائيات الطلبات -->
+            <div class="orders-stats">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalOrdersCount">0</h3>
+                        <p>إجمالي الطلبات</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingOrdersCount">0</h3>
+                        <p>طلبات منتظرة</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayRevenue">0</h3>
+                        <p>إيرادات اليوم</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon avg">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="avgOrderValue">0</h3>
+                        <p>متوسط قيمة الطلب</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول الطلبات -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="table-actions">
+                        <button class="btn" onclick="printSelectedOrders()">
+                            <i class="fas fa-print"></i> طباعة المحدد
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteSelectedOrders()">
+                            <i class="fas fa-trash"></i> حذف المحدد
+                        </button>
+                    </div>
+                    <div class="table-pagination">
+                        <span id="tableInfo">عرض 1-10 من 0</span>
+                        <div class="pagination-buttons">
+                            <button class="page-btn" onclick="changePage(-1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <span class="page-number">1</span>
+                            <button class="page-btn" onclick="changePage(1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="admin-orders-table">
+                        <thead>
+                            <tr>
+                                <th width="50">
+                                    <input type="checkbox" id="selectAllOrders">
+                                </th>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>المحل</th>
+                                <th>الحي</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- سيتم ملؤها -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- تحليل البيانات -->
+            <div class="data-analysis">
+                <div class="analysis-card">
+                    <h3><i class="fas fa-chart-pie"></i> توزيع الطلبات حسب الوقت</h3>
+                    <div class="time-distribution" id="timeDistribution">
+                        <!-- سيتم ملؤها -->
+                    </div>
+                </div>
+                
+                <div class="analysis-card">
+                    <h3><i class="fas fa-chart-bar"></i> أعلى 5 محلات</h3>
+                    <div class="top-stores-list" id="topStoresList">
+                        <!-- سيتم ملؤها -->
+                    </div>
+                </div>
+                
+                <div class="analysis-card">
+                    <h3><i class="fas fa-clock"></i> متوسط وقت التوصيل</h3>
+                    <div class="delivery-stats">
+                        <div class="delivery-stat">
+                            <h4 id="avgDeliveryTime">0</h4>
+                            <p>دقيقة</p>
+                        </div>
+                        <div class="delivery-stat">
+                            <h4 id="fastestDelivery">0</h4>
+                            <p>أسرع توصيل</p>
+                        </div>
+                        <div class="delivery-stat">
+                            <h4 id="slowestDelivery">0</h4>
+                            <p>أبطأ توصيل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- نموذج تفاصيل الطلب -->
+    <div class="order-details-modal" id="orderDetailsModal">
+        <div class="modal-content">
+            <!-- سيتم ملؤها -->
+        </div>
+    </div>
+
+    <script src="orders-admin.js"></script>
+</body>
+</html>
